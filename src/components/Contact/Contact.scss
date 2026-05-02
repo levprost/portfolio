@@ -1,0 +1,229 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+
+.contact {
+  padding-block: $space-4xl;
+  background: var(--bg-primary);
+}
+
+// ─── Heading ─────────────────────────────────────────────────────────────────
+
+.contact__header {
+  margin-bottom: $space-3xl;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.contact--visible .contact__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact__subtitle {
+  margin-top: $space-md;
+  max-width: 520px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+// ─── Two-column grid ─────────────────────────────────────────────────────────
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: $space-3xl;
+  align-items: start;
+
+  @include respond-to('tablet') {
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+  }
+}
+
+// ─── Info column ─────────────────────────────────────────────────────────────
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.info-card {
+  @include glass-card(12px);
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md $space-lg;
+  text-decoration: none;
+  color: inherit;
+
+  // Entrance
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    opacity    0.55s ease var(--delay, 0.2s),
+    transform  0.55s ease var(--delay, 0.2s),
+    border-color 0.25s ease,
+    box-shadow   0.25s ease;
+
+  .contact--visible & {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &--link:hover {
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 0 20px var(--glow-color);
+    transform: translateX(4px);
+
+    .contact--visible & {
+      transform: translateX(4px);
+    }
+
+    .info-card__icon { color: var(--accent); }
+    .info-card__value { color: var(--text-primary); }
+  }
+}
+
+.info-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+
+  svg { width: 18px; height: 18px; }
+}
+
+.info-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.info-card__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.info-card__value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+// ─── Form ─────────────────────────────────────────────────────────────────────
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+
+  .contact--visible & {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ─── Form fields ──────────────────────────────────────────────────────────────
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  input,
+  textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: $space-sm $space-md;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+    &::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.5;
+    }
+
+    &:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    &:focus {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.04);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+  }
+}
+
+// ─── Submit row ───────────────────────────────────────────────────────────────
+
+.contact__form-footer {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.contact__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-sm $space-xl;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+
+  @include hover-glow;
+
+  svg { width: 16px; height: 16px; }
+}
+
+.contact__mailto-note {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  font-style: italic;
+}

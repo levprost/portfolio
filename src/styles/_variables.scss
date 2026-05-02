@@ -1,0 +1,36 @@
+// ─── Breakpoints ─────────────────────────────────────────────────────────────
+$bp-mobile:  480px;
+$bp-tablet:  768px;
+$bp-desktop: 1200px;
+
+// ─── Spacing scale ───────────────────────────────────────────────────────────
+$space-xs:  4px;
+$space-sm:  8px;
+$space-md:  16px;
+$space-lg:  24px;
+$space-xl:  32px;
+$space-2xl: 48px;
+$space-3xl: 64px;
+$space-4xl: 96px;
+
+// ─── Typography ──────────────────────────────────────────────────────────────
+$font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+// ─── CSS custom properties ───────────────────────────────────────────────────
+:root {
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+}
+
+[data-theme='dark'] {
+  --bg-primary:     #0a0a0a;
+  --bg-secondary:   #111111;
+  --text-primary:   #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent:         #6366f1;
+  --glow-color:     rgba(99, 102, 241, 0.4);
+  --border:         rgba(255, 255, 255, 0.08);
+  --surface:        rgba(255, 255, 255, 0.04);
+}
+

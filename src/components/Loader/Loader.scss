@@ -1,0 +1,70 @@
+// FADE_MS must match the transition duration below (400ms)
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: all;
+
+  &--fading {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+// Spinning accent ring — animation-duration must match SWEEP_MS (1500ms)
+.loader__ring {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+  }
+
+  // Outer spinning arc
+  &::before {
+    border-top-color: #6366f1;
+    border-right-color: rgba(99, 102, 241, 0.25);
+    animation: loader-spin 1s linear infinite;
+  }
+
+  // Inner counter-spinning arc (slower, dimmer)
+  &::after {
+    inset: 10px;
+    border-bottom-color: rgba(99, 102, 241, 0.5);
+    border-left-color: transparent;
+    animation: loader-spin 1.6s linear infinite reverse;
+  }
+}
+
+.loader__sl {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #6366f1;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+  animation: loader-fade-in 0.4s ease both;
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-fade-in {
+  from { opacity: 0; transform: scale(0.75); }
+  to   { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.scroll-top {
+  position: fixed;
+  bottom: $space-xl;
+  right: $space-xl;
+  z-index: 80;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--glow-color);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.25s ease;
+
+  svg { width: 20px; height: 20px; }
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  &:hover {
+    box-shadow: 0 0 28px var(--glow-color), 0 0 56px var(--glow-color);
+    transform: translateY(-2px);
+  }
+
+  @include respond-to('mobile') {
+    bottom: $space-lg;
+    right: $space-lg;
+  }
+}

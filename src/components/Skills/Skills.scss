@@ -1,0 +1,124 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+
+.skills {
+  padding-block: $space-4xl;
+  background: var(--bg-secondary);
+}
+
+// ─── Heading ─────────────────────────────────────────────────────────────────
+
+.skills__header {
+  margin-bottom: $space-3xl;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.skills--visible .skills__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+// ─── Grid ────────────────────────────────────────────────────────────────────
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-xl;
+
+  @include respond-to('tablet') {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Card ────────────────────────────────────────────────────────────────────
+
+.skill-card {
+  @include glass-card(16px);
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  // Entrance
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s ease var(--delay, 0.15s),
+    transform 0.6s ease var(--delay, 0.15s);
+
+  .skills--visible & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  // Accent left-border tint per type
+  &[data-type='experience'] { border-left: 3px solid var(--accent); }
+  &[data-type='education']  { border-left: 3px solid #22d3ee; }
+}
+
+// ─── Card header ─────────────────────────────────────────────────────────────
+
+.skill-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.skill-card__icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.skill-card__type-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: $space-xs;
+}
+
+.skill-card__org {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+// ─── Badge list ──────────────────────────────────────────────────────────────
+
+.skill-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px $space-md;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 100px;
+  transition: color 0.2s ease, background 0.2s ease,
+              border-color 0.2s ease, box-shadow 0.2s ease,
+              transform 0.2s ease;
+  cursor: default;
+
+  &:hover {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--glow-color);
+    transform: translateY(-2px);
+  }
+}

@@ -1,0 +1,270 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$header-height:        72px;
+$header-height-mobile: 60px;
+
+// ─── Header shell ─────────────────────────────────────────────────────────────
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: $header-height;
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+
+  // Transparent by default; gains solid bg + border on scroll
+  &--scrolled {
+    background: #0a0a0a;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @include respond-to('tablet') {
+    height: $header-height-mobile;
+  }
+}
+
+// ─── Inner row ────────────────────────────────────────────────────────────────
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+// ─── Logo ─────────────────────────────────────────────────────────────────────
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 10px;
+  box-shadow: 0 0 16px var(--glow-color);
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    box-shadow: 0 0 28px var(--glow-color), 0 0 56px var(--glow-color);
+    transform: scale(1.05);
+  }
+}
+
+// ─── Desktop nav ──────────────────────────────────────────────────────────────
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: $space-xl;
+
+  @include respond-to('tablet') {
+    display: none;
+  }
+}
+
+.header__nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  &:hover {
+    color: var(--text-primary);
+
+    &::after { width: 100%; }
+  }
+}
+
+// ─── Right slot ───────────────────────────────────────────────────────────────
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+// ─── Language switcher ────────────────────────────────────────────────────────
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__sep {
+    font-size: 0.7rem;
+    color: var(--border);
+    user-select: none;
+    padding: 0 1px;
+  }
+
+  &__btn {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 3px 6px;
+    border-radius: 4px;
+    transition: color 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.04em;
+
+    &:hover {
+      color: var(--text-primary);
+    }
+
+    &--active {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--glow-color);
+    }
+  }
+}
+
+// ─── Hamburger ────────────────────────────────────────────────────────────────
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 17px;
+  padding: 0;
+  flex-shrink: 0;
+
+  @include respond-to('tablet') {
+    display: flex;
+  }
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  &--open {
+    span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0.2);
+    }
+    span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+  }
+}
+
+// ─── Mobile overlay ───────────────────────────────────────────────────────────
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 105; // above header (100)
+  background: #0a0a0a;
+  @include flex-center(column);
+  gap: $space-3xl;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+
+  // Only exists as an overlay on mobile
+  @media (min-width: #{$bp-tablet + 1px}) {
+    display: none;
+  }
+
+  &--open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  &__close {
+    position: absolute;
+    top: $space-lg;
+    right: $space-lg;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    span {
+      position: absolute;
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: background 0.2s ease;
+
+      &:first-child { transform: rotate(45deg); }
+      &:last-child  { transform: rotate(-45deg); }
+    }
+
+    &:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-lg;
+    list-style: none;
+    text-align: center;
+  }
+
+  &__link {
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+    display: block;
+    transition: color 0.2s ease;
+
+    &:hover { color: var(--accent); }
+  }
+
+  &__lang {
+    display: flex;
+    justify-content: center;
+    .lang-switcher__sep { color: var(--text-secondary); }
+    .lang-switcher__btn { font-size: 0.9rem; padding: 4px 10px; }
+  }
+}

@@ -1,0 +1,190 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+
+.about {
+  padding-block: $space-4xl;
+  background: var(--bg-primary);
+}
+
+// ─── Heading ─────────────────────────────────────────────────────────────────
+
+.about__header {
+  margin-bottom: $space-3xl;
+
+  // Slide in from above
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition-delay: 0s;
+}
+
+.about--visible .about__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+// ─── Grid ────────────────────────────────────────────────────────────────────
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: $space-4xl;
+  align-items: start;
+
+  @include respond-to('tablet') {
+    grid-template-columns: 1fr;
+    gap: $space-3xl;
+  }
+}
+
+// ─── Avatar column ────────────────────────────────────────────────────────────
+
+.about__avatar-col {
+  @include flex-center;
+
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition-delay: 0.15s;
+
+  @include respond-to('tablet') {
+    transform: translateY(20px);
+  }
+}
+
+.about--visible .about__avatar-col {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.about__avatar {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  @include flex-center;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--accent) 130%);
+  box-shadow:
+    0 0 0 3px var(--bg-primary),
+    0 0 0 5px var(--accent),
+    0 0 32px var(--glow-color);
+  animation: avatar-pulse 3.5s ease-in-out infinite;
+
+  span {
+    font-size: 3.25rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.06em;
+    user-select: none;
+  }
+
+  // Slow-spinning dashed ring
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px dashed rgba(99, 102, 241, 0.35);
+    animation: ring-spin 18s linear infinite;
+  }
+}
+
+@keyframes avatar-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--bg-primary), 0 0 0 5px var(--accent), 0 0 32px var(--glow-color); }
+  50%       { box-shadow: 0 0 0 3px var(--bg-primary), 0 0 0 5px var(--accent), 0 0 52px var(--glow-color); }
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Text column ─────────────────────────────────────────────────────────────
+
+.about__text-col {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition-delay: 0.3s;
+
+  @include respond-to('tablet') {
+    transform: translateY(20px);
+  }
+}
+
+.about--visible .about__text-col {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+// ─── Bio paragraphs ───────────────────────────────────────────────────────────
+
+.about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  margin-bottom: $space-2xl;
+
+  p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+}
+
+// ─── Stats ────────────────────────────────────────────────────────────────────
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-md;
+
+  @include respond-to('mobile') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  @include glass-card(12px);
+  padding: $space-lg $space-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-xs;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  // Entrance: driven by .about--visible on the parent section
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.5s ease var(--delay, 0.5s),
+    transform 0.5s ease var(--delay, 0.5s),
+    box-shadow 0.25s ease;
+
+  .about--visible & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 0 20px var(--glow-color);
+  }
+
+  &__value {
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    text-shadow: 0 0 16px var(--glow-color);
+  }
+
+  &__label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    text-align: center;
+  }
+}

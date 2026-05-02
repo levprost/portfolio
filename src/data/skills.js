@@ -1,0 +1,38 @@
+export const skills = [
+  {
+    organization: 'HDC Habitats de la côte',
+    type: 'experience',
+    icon: '🏢',
+    skills: [
+      'Flutter',
+      'FlutterFlow',
+      'Low-code',
+      'Firebase',
+      'Mobile Development',
+      'Laravel',
+    ],
+  },
+  {
+    organization: 'Arinfo - Centre de formation professionnelle',
+    type: 'education',
+    icon: '🎓',
+    skills: [
+      'React.js',
+      'Node.js',
+      'UML',
+      'Database Design',
+      'PHP',
+      'MySQL',
+      'Symfony',
+      'HTML5',
+      'CSS',
+      'SCSS',
+      'Bootstrap 5',
+      'JavaScript',
+      'MVC',
+      'OOP',
+      'GitHub',
+      'Wireframing',
+    ],
+  },
+]

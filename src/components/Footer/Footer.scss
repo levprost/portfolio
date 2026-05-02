@@ -1,0 +1,124 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+  padding-block: $space-2xl $space-xl;
+}
+
+// ─── Top row ──────────────────────────────────────────────────────────────────
+
+.footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-lg;
+  padding-bottom: $space-xl;
+  border-bottom: 1px solid var(--border);
+
+  @include respond-to('tablet') {
+    flex-direction: column;
+    align-items: center;
+    gap: $space-xl;
+  }
+}
+
+// ─── Logo ─────────────────────────────────────────────────────────────────────
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 9px;
+  flex-shrink: 0;
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 0 20px var(--glow-color);
+    transform: scale(1.05);
+  }
+}
+
+// ─── Nav ──────────────────────────────────────────────────────────────────────
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-xs $space-lg;
+}
+
+.footer__nav-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+
+  &:hover { color: var(--accent); }
+}
+
+// ─── Socials ──────────────────────────────────────────────────────────────────
+
+.footer__socials {
+  display: flex;
+  gap: $space-sm;
+  flex-shrink: 0;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: color 0.2s ease, border-color 0.2s ease,
+              transform 0.2s ease, box-shadow 0.2s ease;
+
+  svg { width: 16px; height: 16px; }
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px var(--glow-color);
+  }
+}
+
+// ─── Bottom row ───────────────────────────────────────────────────────────────
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $space-lg;
+  gap: $space-md;
+
+  @include respond-to('mobile') {
+    flex-direction: column;
+    gap: $space-xs;
+    text-align: center;
+  }
+}
+
+.footer__copy,
+.footer__made {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.footer__made span {
+  color: var(--accent);
+  opacity: 1;
+}

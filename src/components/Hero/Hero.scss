@@ -1,0 +1,244 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 72px; // header height
+  @include flex-center(column);
+  overflow: hidden;
+  isolation: isolate;
+
+  @include respond-to('tablet') { padding-top: 60px; }
+}
+
+// ─── Animated background ─────────────────────────────────────────────────────
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  // Two large ambient blobs
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    background: radial-gradient(circle, var(--accent), transparent 70%);
+    animation: blob-drift ease-in-out infinite alternate;
+  }
+
+  &::before {
+    width: 550px;
+    height: 550px;
+    top: -5%;
+    right: -8%;
+    opacity: 0.12;
+    animation-duration: 11s;
+  }
+
+  &::after {
+    width: 380px;
+    height: 380px;
+    bottom: 5%;
+    left: -6%;
+    opacity: 0.08;
+    animation-duration: 15s;
+    animation-delay: -6s;
+  }
+}
+
+// ─── Keyframes ───────────────────────────────────────────────────────────────
+
+@keyframes blob-drift {
+  0%   { transform: translate(0,     0)     scale(1);    }
+  33%  { transform: translate(40px,  -35px) scale(1.06); }
+  66%  { transform: translate(-25px,  20px) scale(0.94); }
+  100% { transform: translate(15px,  -12px) scale(1.02); }
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+// ─── Content ─────────────────────────────────────────────────────────────────
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-lg;
+  padding-block: $space-4xl $space-3xl;
+
+  @include respond-to('mobile') { gap: $space-md; }
+}
+
+// ─── Staggered entrance ───────────────────────────────────────────────────────
+
+.hero__greeting,
+.hero__name,
+.hero__position,
+.hero__location,
+.hero__cta,
+.hero__socials {
+  animation: hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__greeting  { animation-delay: 0.15s; }
+.hero__name      { animation-delay: 0.35s; }
+.hero__position  { animation-delay: 0.5s;  }
+.hero__location  { animation-delay: 0.65s; }
+.hero__cta       { animation-delay: 0.8s;  }
+.hero__socials   { animation-delay: 0.95s; }
+
+// ─── Greeting ─────────────────────────────────────────────────────────────────
+
+.hero__greeting {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  min-height: 1.5em; // prevents layout jump during typing
+}
+
+.hero__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  margin-left: 3px;
+  border-radius: 1px;
+  animation: cursor-blink 0.85s step-end infinite;
+
+  &--done {
+    animation-delay: 1.5s; // brief pause before cursor fades to static
+  }
+}
+
+// ─── Name ────────────────────────────────────────────────────────────────────
+
+.hero__name {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #ffffff 20%, var(--accent) 60%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  @include respond-to('mobile') { letter-spacing: -0.01em; }
+}
+
+// ─── Position ─────────────────────────────────────────────────────────────────
+
+.hero__position {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+// ─── Location badge ───────────────────────────────────────────────────────────
+
+.hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: $space-xs $space-md;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+// ─── CTA Buttons ─────────────────────────────────────────────────────────────
+
+.hero__cta {
+  display: flex;
+  gap: $space-md;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  @include respond-to('mobile') {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-sm $space-xl;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+
+  @include hover-glow;
+
+  &--primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  &--secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.08);
+    }
+  }
+}
+
+// ─── Social links ─────────────────────────────────────────────────────────────
+
+.hero__socials {
+  display: flex;
+  gap: $space-md;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: color 0.2s ease, border-color 0.2s ease,
+              transform 0.2s ease, box-shadow 0.2s ease;
+
+  svg { width: 20px; height: 20px; }
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px var(--glow-color);
+  }
+}
